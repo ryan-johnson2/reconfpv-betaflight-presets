@@ -1,0 +1,86 @@
+#$ TITLE: BetaFPV Air65 II Race freestyle tune
+#$ FIRMWARE_VERSION: 2026.12
+#$ CATEGORY: TUNE
+#$ STATUS: EXPERIMENTAL
+#$ KEYWORDS: betafpv, air65, air65 ii, air65 ii race, 65mm, whoop, tiny whoop, 1s, freestyle, 0702, bmi270
+#$ AUTHOR: RECONFPV
+#$ DESCRIPTION: Freestyle tune for the BetaFPV Air65 II Race (Matrix 1S 5IN1 II, BMI270, 0702 30000KV, GF 1207 props, 1S HV 320-350 mAh) on Betaflight 2026.12.
+#$ DESCRIPTION: Flown and measured with blackbox and closed-loop chirp sweeps. Removes the 40-45 Hz roll oscillation the stock tune has on this frame by taking low-frequency filter lag out of the loop instead of cutting gains, keeps feedforward high for snappy roll and yaw starts, and holds D for stable punch-out descents. Motors stay cool.
+#$ DESCRIPTION: Requires bidirectional DShot and RPM filtering (set by this preset, 12 motor poles). Two dynamic notches cover the 250-330 Hz frame resonances. Simplified tuning sliders are switched OFF because roll and pitch are tuned separately.
+#$ DESCRIPTION: Does not change receiver, OSD, VTX, modes, battery, blackbox, rates or RC smoothing. Rates are in presets/rates, RC smoothing in presets/defaults.
+#$ DISCUSSION: Source of truth: tuning/snapshots/air65/2026-12-23_1549_final-v5_diff-all.txt (v5, flight 7). Every line was checked against it; values absent from the diff are 2026.12 firmware defaults written out explicitly.
+#$ DISCUSSION: Measured: roll sensitivity peak Ms 1.99 -> 1.62 at 41 Hz by closed-loop chirp; calm-flight roll 20-60 Hz oscillation 7.3 (stock) -> under 3 deg/s rms; motors cool. Mechanism: filter phase lag, not gain. Full history in tuning/.claude/skills/whoop-tuning/references/history-air65.md.
+#$ WARNING: This preset enables DSHOT300 with bidirectional DShot and 12 motor poles. Only apply to the Air65 II Race or an equivalent 1S whoop with the same motors and ESC firmware supporting bidirectional DShot. Back up your diff first.
+
+# --- motor / RPM filter prerequisites
+set motor_pwm_protocol = DSHOT300
+set dshot_bidir = ON
+set motor_poles = 12
+set rpm_filter_harmonics = 3
+set rpm_filter_q = 500
+set rpm_filter_min_hz = 100
+set rpm_filter_fade_range_hz = 50
+set rpm_filter_weights = 100,100,100
+set rpm_filter_lpf_hz = 150
+
+# --- gyro filtering (low lag at 30-60 Hz is the point of this tune)
+set simplified_gyro_filter = OFF
+set gyro_hardware_lpf = NORMAL
+set gyro_lpf1_type = PT1
+set gyro_lpf1_static_hz = 0
+set gyro_lpf1_dyn_min_hz = 0
+set gyro_lpf1_dyn_max_hz = 550
+set gyro_lpf2_type = PT1
+set gyro_lpf2_static_hz = 600
+set dyn_notch_count = 2
+set dyn_notch_q = 400
+set dyn_notch_min_hz = 150
+set dyn_notch_max_hz = 600
+
+# --- PID profile 1
+profile 0
+set simplified_pids_mode = OFF
+set simplified_dterm_filter = OFF
+set dyn_idle_min_rpm = 30
+set dterm_lpf1_type = PT1
+set dterm_lpf1_dyn_min_hz = 150
+set dterm_lpf1_dyn_max_hz = 300
+set dterm_lpf2_type = PT1
+set dterm_lpf2_static_hz = 300
+set yaw_lowpass_hz = 100
+set p_roll = 30
+set i_roll = 54
+set d_roll = 26
+set f_roll = 71
+set d_max_roll = 32
+set p_pitch = 39
+set i_pitch = 57
+set d_pitch = 28
+set f_pitch = 74
+set d_max_pitch = 34
+set p_yaw = 45
+set i_yaw = 60
+set d_yaw = 0
+set f_yaw = 72
+set d_max_yaw = 0
+set d_max_gain = 20
+set d_max_advance = 20
+set iterm_relax = RPY
+set iterm_relax_type = SETPOINT
+set iterm_relax_cutoff = 15
+set iterm_windup = 80
+set anti_gravity_gain = 60
+set anti_gravity_cutoff_hz = 5
+set anti_gravity_p_gain = 100
+set feedforward_averaging = 2_POINT
+set feedforward_smooth_factor = 65
+set feedforward_jitter_factor = 7
+set feedforward_boost = 15
+set feedforward_max_rate_limit = 90
+set feedforward_transition = 0
+set tpa_mode = D
+set tpa_rate = 50
+set tpa_breakpoint = 1350
+set throttle_boost = 0
+set thrust_linear = 0
+set vbat_sag_compensation = 0
