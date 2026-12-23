@@ -1,0 +1,60 @@
+#$ TITLE: RECONFPV baseline (board-agnostic defaults)
+#$ FIRMWARE_VERSION: 2026.12
+#$ CATEGORY: OTHER
+#$ STATUS: COMMUNITY
+#$ KEYWORDS: reconfpv, baseline, defaults, whoop, elrs
+#$ AUTHOR: RECONFPV
+#$ DESCRIPTION: The settings applied to every quad after a fresh flash, before any tune: features, switch modes,
+#$ DESCRIPTION: RC smoothing, bidirectional DShot, blackbox rate, arming, OSD alarms and timers, pilot name, 1S HV
+#$ DESCRIPTION: battery thresholds. Taken from the Air65 II Race config on Betaflight 2026.12.1 (2026-12-23).
+#$ DESCRIPTION: Deliberately NOT here because they differ per board or per quad: motor protocol and pole count,
+#$ DESCRIPTION: board alignment, accelerometer calibration, vbat/current meter scale, VTX table, serial ports,
+#$ DESCRIPTION: craft name, motor direction, dynamic idle, and everything under a PID profile (that is a tune).
+#$ DISCUSSION: Switch layout: AUX1 high = ARM, AUX3 high = AIRMODE, AUX4 high = BEEPER. Chirp or other test modes
+#$ DISCUSSION: are added by the tune file that needs them, not here.
+
+# Features (OSD is on by default on most targets; TELEMETRY is the one usually missing)
+feature TELEMETRY
+feature OSD
+feature AIRMODE
+
+# Beeper beacon on RX_SET: a stick/switch-triggered beep when the beeper mode is active
+beacon RX_SET
+
+# Modes: aux <slot> <box id> <aux channel 0 = AUX1> <low> <high>
+# 0 = ARM, 35 = AIRMODE, 13 = BEEPER
+aux 0 0 0 1700 2100 0 0
+aux 1 13 3 1700 2100 0 0
+aux 2 35 2 1700 2100 0 0
+
+# RC link (250 Hz ExpressLRS)
+set rc_smoothing_auto_factor = 25
+set rc_smoothing_auto_factor_throttle = 25
+set failsafe_delay = 10
+
+# Motors / ESC
+set dshot_bidir = ON
+set dshot_bitbang = AUTO
+set beeper_dshot_beacon_tone = 5
+
+# Blackbox: log every other PID loop
+set blackbox_sample_rate = 1/2
+
+# Arming: arm at any attitude (tiny whoops get picked up and launched from odd angles)
+set small_angle = 180
+
+# OSD alarms off (whoops drop fast; the voltage readout is the alarm) and timers
+# osd_tim1 2578 = last-armed time, hundredths, 10 min alarm. osd_tim2 default = total armed time, seconds.
+set osd_rssi_alarm = 0
+set osd_rssi_dbm_alarm = -99
+set osd_cap_alarm = 0
+set osd_alt_alarm = 0
+set osd_tim1 = 2578
+
+# Identity (craft_name is per quad and lives in its tune)
+set pilot_name = RECONFPV
+
+# Battery: 1S HV packs (BetaFPV LAVA 320-350 mAh). Adjust for other cell chemistry.
+battery_profile 0
+set vbat_max_cell_voltage = 440
+set vbat_warning_cell_voltage = 345

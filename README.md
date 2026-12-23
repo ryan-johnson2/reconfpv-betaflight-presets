@@ -1,0 +1,83 @@
+# reconfpv-betaflight
+
+RECONFPV's Betaflight presets: rates, OSD layouts, baseline defaults and (soon) per-quad tunes, as plain
+Betaflight CLI files. Everything is applied from the terminal with the `bfcli.py` tool in the tuning
+workspace; the Betaflight app is only used for flashing.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `presets/rates/freestyle.txt` | Actual 200 / 650 / 0.20 on all axes, written to rateprofile 0 |
+| `presets/rates/race.txt` | **Placeholder**: copy of freestyle in rateprofile 1 until the race numbers are entered |
+| `presets/osd/<device>/freestyle.txt`, `race.txt` | OSD layouts per display device, see table below |
+| `presets/defaults/reconfpv-baseline.txt` | Board-agnostic defaults applied after every fresh flash |
+| `presets/tunes/` | Per-quad PID/filter tunes, promoted from the tuning workspace when a version is done |
+| `tools/osd_layouts.py` | The OSD layouts as data; regenerates every `presets/osd/**` file and `docs/osd-previews.md` |
+| `tools/osdpos.py` | Encode/decode `osd_*_pos` integers (`osdpos.py 2081` -> x=1 y=1) |
+| `tools/check_presets.py` | Header, command and canvas sanity check for all presets |
+| `docs/osd-previews.md` | ASCII preview of every OSD layout with the element coordinates |
+
+### OSD devices
+
+| Folder | Canvas | Use for |
+|---|---|---|
+| `analog-4x3` | 30x13 (MAX7456, NTSC) | Analog 4:3 camera. Row 0 and the outer columns are avoided |
+| `analog-16x9` | 30x13 (MAX7456, NTSC) | Analog 16:9 camera. Identical to 4:3 today (the overlay is in the video frame), kept separate so it can diverge |
+| `hdzero-16x9` | 50x18 | HDZero in 720p60 16:9 modes (Eco, Lux, Nano Lite) |
+| `hdzero-4x3` | 50x18, inset to columns 7..42 | HDZero in 4:3 modes: Nano 90 at 540p90, or 960x720 |
+| `dji` | 53x20 | DJI O3 / O4 air unit via MSP DisplayPort |
+
+Each OSD preset sets the display device, the canvas, OSD profile 1, the shown elements, and explicitly hides
+every other element Betaflight 2026.12 knows about, so a stale element never carries over. The HD files set
+`osd_canvas_width/height`, which an analog-only firmware build rejects: apply them only to a board built with HD OSD.
+The UART that carries MSP DisplayPort is per board and is not in these files.
+
+Freestyle shows voltage, RSSI dBm, pilot name, link quality, armed timer, warnings and mAh used. Race drops
+RSSI dBm and mAh. Previews: [`docs/osd-previews.md`](docs/osd-previews.md).
+
+## Applying a preset
+
+From the tuning workspace (sibling folder `tuning/`), which snapshots the board first, refuses to save if any
+line is rejected, saves, reconnects and verifies:
+
+```
+python bfcli.py apply ../reconfpv-betaflight/presets/rates/freestyle.txt -t air65
+python bfcli.py apply ../reconfpv-betaflight/presets/osd/analog-4x3/freestyle.txt -t air65
+python bfcli.py apply ../reconfpv-betaflight/presets/defaults/reconfpv-baseline.txt -t air65
+```
+
+Lines starting with `#` are comments and are skipped. A fresh board gets: flash, `reconfpv-baseline.txt`,
+the board's own per-quad settings, a rates file, an OSD file, then the tune.
+
+## File format
+
+Every preset starts with a `#$` header in the format of the official
+[betaflight/firmware-presets](https://github.com/betaflight/firmware-presets) repo (TITLE, FIRMWARE_VERSION,
+CATEGORY, STATUS, KEYWORDS, AUTHOR, DESCRIPTION, DISCUSSION). That keeps the door open to adding this repo as a
+custom preset source in the Betaflight Configurator later; that needs an `index.json` built by the firmware-presets
+indexer, which is not in this repo yet.
+
+## OSD position encoding
+
+`osd_<element>_pos = (x mod 32) + 1024 * (x // 32) + 32 * y + 2048`, with x the column from 0 at the left,
+y the row from 0 at the top, and 2048 the "visible in OSD profile 1" flag (4096 for profile 2, 8192 for
+profile 3). Without a profile flag the element is hidden. Verified against `src/main/osd/osd.h` on the
+Betaflight master branch, December 2026.
+
+## Editing the OSD layouts
+
+Change `LAYOUTS` (which elements, which corner) or `CANVASES` (grid size and safe margins) in
+`tools/osd_layouts.py`, then:
+
+```
+python tools/osd_layouts.py
+python tools/check_presets.py
+```
+
+## Status
+
+- Rates: freestyle is the set flown today. Race is a placeholder until the real numbers are entered.
+- OSD: first baseline, not yet flown; the analog layout matches the positions that are on the Air65 II now.
+- Defaults: taken from the Air65 II Race on Betaflight 2026.12.1.
+- Tunes: none yet; the Air65 II v3 tune is the first candidate once validated.
