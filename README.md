@@ -84,4 +84,3 @@ python tools/check_presets.py
 - Defaults: taken from the Air65 II Race on Betaflight 2026.12.1.
 - Tunes: Air65 II Race freestyle (FS01, v5) and racing (RC01, v4), each verified line by line against its final snapshot and the 2026.12.1 fresh-flash dump.
 - Quads: FS01 and RC01 board files extracted from the same snapshots. The baseline's switch layout is FS01's; RC01's own layout is in its quad file.
-- Open: the race quad flew Actual 200/550/0.20 and yaw 200/470/0.20, while `presets/rates/race.txt` holds the stated 200/530 and 170/450. One of them needs confirming.
