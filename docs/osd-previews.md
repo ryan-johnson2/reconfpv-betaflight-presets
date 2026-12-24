@@ -44,7 +44,7 @@ analog-16x9 are identical today and are kept separate so they can diverge.
 ```
     012345678901234567890123456789
  0 |                              |
- 1 | VBAT##....PILOT###....LQ#### |
+ 1 | CELL##....PILOT###....TIME## |
  2 | ............................ |
  3 | ............................ |
  4 | ............................ |
@@ -54,17 +54,17 @@ analog-16x9 are identical today and are kept separate so they can diverge.
  8 | ............................ |
  9 | ............................ |
 10 | ............................ |
-11 | ............................ |
-12 | TIME##..WARNINGS####........ |
+11 | ........WARNINGS####........ |
+12 | ..........VTX####........... |
 ```
 
 | element | x | y | value |
 |---|---|---|---|
-| osd_vbat_pos | 1 | 1 | 2081 |
 | osd_pilot_name_pos | 11 | 1 | 2091 |
-| osd_link_quality_pos | 23 | 1 | 2103 |
-| osd_tim_2_pos | 1 | 12 | 2433 |
-| osd_warnings_pos | 9 | 12 | 2441 |
+| osd_avg_cell_voltage_pos | 1 | 1 | 2081 |
+| osd_tim_2_pos | 23 | 1 | 2103 |
+| osd_warnings_pos | 9 | 11 | 2409 |
+| osd_vtx_channel_pos | 11 | 12 | 2443 |
 
 ## Analog 16:9 (MAX7456, NTSC 30x13)
 
@@ -105,7 +105,7 @@ Same grid as analog-4x3 (the overlay is burned into the video frame). Kept as it
 ```
     012345678901234567890123456789
  0 |                              |
- 1 | VBAT##....PILOT###....LQ#### |
+ 1 | CELL##....PILOT###....TIME## |
  2 | ............................ |
  3 | ............................ |
  4 | ............................ |
@@ -115,17 +115,17 @@ Same grid as analog-4x3 (the overlay is burned into the video frame). Kept as it
  8 | ............................ |
  9 | ............................ |
 10 | ............................ |
-11 | ............................ |
-12 | TIME##..WARNINGS####........ |
+11 | ........WARNINGS####........ |
+12 | ..........VTX####........... |
 ```
 
 | element | x | y | value |
 |---|---|---|---|
-| osd_vbat_pos | 1 | 1 | 2081 |
 | osd_pilot_name_pos | 11 | 1 | 2091 |
-| osd_link_quality_pos | 23 | 1 | 2103 |
-| osd_tim_2_pos | 1 | 12 | 2433 |
-| osd_warnings_pos | 9 | 12 | 2441 |
+| osd_avg_cell_voltage_pos | 1 | 1 | 2081 |
+| osd_tim_2_pos | 23 | 1 | 2103 |
+| osd_warnings_pos | 9 | 11 | 2409 |
+| osd_vtx_channel_pos | 11 | 12 | 2443 |
 
 ## HDZero 16:9 modes (720p60: Eco, Lux, Nano Lite) 50x18
 
@@ -173,7 +173,7 @@ The VTX UART must be set to MSP DisplayPort separately (serial <n> ... with MSP 
 ```
     01234567890123456789012345678901234567890123456789
  0 |                                                  |
- 1 | VBAT##..............PILOT###..............LQ#### |
+ 1 | CELL##..............PILOT###..............TIME## |
  2 | ................................................ |
  3 | ................................................ |
  4 | ................................................ |
@@ -187,18 +187,18 @@ The VTX UART must be set to MSP DisplayPort separately (serial <n> ... with MSP 
 12 | ................................................ |
 13 | ................................................ |
 14 | ................................................ |
-15 | ................................................ |
-16 | TIME##............WARNINGS####.................. |
+15 | ..................WARNINGS####.................. |
+16 | ....................VTX####..................... |
 17 |                                                  |
 ```
 
 | element | x | y | value |
 |---|---|---|---|
-| osd_vbat_pos | 1 | 1 | 2081 |
 | osd_pilot_name_pos | 21 | 1 | 2101 |
-| osd_link_quality_pos | 43 | 1 | 3115 |
-| osd_tim_2_pos | 1 | 16 | 2561 |
-| osd_warnings_pos | 19 | 16 | 2579 |
+| osd_avg_cell_voltage_pos | 1 | 1 | 2081 |
+| osd_tim_2_pos | 43 | 1 | 3115 |
+| osd_warnings_pos | 19 | 15 | 2547 |
+| osd_vtx_channel_pos | 21 | 16 | 2581 |
 
 ## HDZero 4:3 modes (540p90 Nano 90, 960x720) 50x18
 
@@ -245,7 +245,7 @@ the black bars. If the goggles scale the OSD to the video instead, the layout si
 ```
     01234567890123456789012345678901234567890123456789
  0 |                                                  |
- 1 |       VBAT##........PILOT###........LQ####       |
+ 1 |       CELL##........PILOT###........TIME##       |
  2 |       ....................................       |
  3 |       ....................................       |
  4 |       ....................................       |
@@ -259,18 +259,18 @@ the black bars. If the goggles scale the OSD to the video instead, the layout si
 12 |       ....................................       |
 13 |       ....................................       |
 14 |       ....................................       |
-15 |       ....................................       |
-16 |       TIME##......WARNINGS####............       |
+15 |       ............WARNINGS####............       |
+16 |       ..............VTX####...............       |
 17 |                                                  |
 ```
 
 | element | x | y | value |
 |---|---|---|---|
-| osd_vbat_pos | 7 | 1 | 2087 |
 | osd_pilot_name_pos | 21 | 1 | 2101 |
-| osd_link_quality_pos | 37 | 1 | 3109 |
-| osd_tim_2_pos | 7 | 16 | 2567 |
-| osd_warnings_pos | 19 | 16 | 2579 |
+| osd_avg_cell_voltage_pos | 7 | 1 | 2087 |
+| osd_tim_2_pos | 37 | 1 | 3109 |
+| osd_warnings_pos | 19 | 15 | 2547 |
+| osd_vtx_channel_pos | 21 | 16 | 2581 |
 
 ## DJI O3 / O4 (MSP DisplayPort, 53x20)
 
@@ -318,7 +318,7 @@ set to 'custom OSD' with the Betaflight font loaded). Same UART note as HDZero.
 ```
     01234567890123456789012345678901234567890123456789012
  0 |                                                     |
- 1 | VBAT##...............PILOT###................LQ#### |
+ 1 | CELL##...............PILOT###................TIME## |
  2 | ................................................... |
  3 | ................................................... |
  4 | ................................................... |
@@ -334,15 +334,15 @@ set to 'custom OSD' with the Betaflight font loaded). Same UART note as HDZero.
 14 | ................................................... |
 15 | ................................................... |
 16 | ................................................... |
-17 | ................................................... |
-18 | TIME##.............WARNINGS####.................... |
+17 | ...................WARNINGS####.................... |
+18 | ......................VTX####...................... |
 19 |                                                     |
 ```
 
 | element | x | y | value |
 |---|---|---|---|
-| osd_vbat_pos | 1 | 1 | 2081 |
 | osd_pilot_name_pos | 22 | 1 | 2102 |
-| osd_link_quality_pos | 46 | 1 | 3118 |
-| osd_tim_2_pos | 1 | 18 | 2625 |
-| osd_warnings_pos | 20 | 18 | 2644 |
+| osd_avg_cell_voltage_pos | 1 | 1 | 2081 |
+| osd_tim_2_pos | 46 | 1 | 3118 |
+| osd_warnings_pos | 20 | 17 | 2612 |
+| osd_vtx_channel_pos | 23 | 18 | 2647 |

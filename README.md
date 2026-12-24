@@ -35,8 +35,9 @@ every other element Betaflight 2026.12 knows about, so a stale element never car
 `osd_canvas_width/height`, which an analog-only firmware build rejects: apply them only to a board built with HD OSD.
 The UART that carries MSP DisplayPort is per board and is not in these files.
 
-Freestyle shows voltage, RSSI dBm, pilot name, link quality, armed timer, warnings and mAh used. Race drops
-RSSI dBm and mAh. Previews: [`docs/osd-previews.md`](docs/osd-previews.md).
+Freestyle shows voltage, RSSI dBm, pilot name, link quality, armed timer, warnings and mAh used. Race shows
+pilot name top-centre, average cell voltage top-left, armed timer top-right, then warnings above VTX
+band:channel:power centred at the bottom. Previews: [`docs/osd-previews.md`](docs/osd-previews.md).
 
 ## Applying a preset
 

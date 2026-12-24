@@ -128,12 +128,13 @@ WIDTHS = {
     "flymode": 5,
     "throttle": 4,
     "craft_name": 8,
+    "vtx_channel": 7,     # R:1:400
 }
 
 LABELS = {
     "vbat": "VBAT", "rssi_dbm": "DBM", "link_quality": "LQ", "tim_2": "TIME", "tim_1": "TIME1",
     "pilot_name": "PILOT", "warnings": "WARNINGS", "mah_drawn": "MAH", "avg_cell_voltage": "CELL",
-    "flymode": "MODE", "throttle": "THR", "craft_name": "CRAFT",
+    "flymode": "MODE", "throttle": "THR", "craft_name": "CRAFT", "vtx_channel": "VTX",
 }
 
 LAYOUTS = {
@@ -156,15 +157,15 @@ LAYOUTS = {
     "race": dict(
         title="RECONFPV race OSD",
         description=(
-            "Race layout, minimal: battery voltage top-left, pilot name top-centre, link quality top-right, "
-            "armed timer bottom-left, warnings bottom-centre. Everything else hidden."
+            "Race layout: pilot name top-centre, average cell voltage top-left, armed timer top-right, warnings on the "
+            "second-to-last row and VTX band:channel:power on the last row, both centred. Everything else hidden."
         ),
         items=[
-            ("vbat", "TL", 0, 0),
             ("pilot_name", "TC", 0, 0),
-            ("link_quality", "TR", 0, 0),
-            ("tim_2", "BL", 0, 0),
-            ("warnings", "BC", 0, 0),
+            ("avg_cell_voltage", "TL", 0, 0),
+            ("tim_2", "TR", 0, 0),
+            ("warnings", "BC", 0, 1),
+            ("vtx_channel", "BC", 0, 0),
         ],
     ),
 }
