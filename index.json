@@ -147,9 +147,7 @@
     ],
     "keywords": [
       "0702",
-      "16x9",
       "1s",
-      "4x3",
       "65mm",
       "actual",
       "air65",
@@ -198,9 +196,9 @@
       "priority": 0
     },
     {
-      "fullPath": "presets/osd/analog-16x9/freestyle.txt",
-      "hash": "f64085ca5ee620bb3c4506d30ada96e40be0df2badaa6920de92611576d0c480",
-      "title": "RECONFPV freestyle OSD - Analog 16:9 (MAX7456, NTSC 30x13)",
+      "fullPath": "presets/osd/freestyle.txt",
+      "hash": "7385c9210a0eb810f0ea4a6d80a610ca64c866c0aac65c68a47f4863a873234e",
+      "title": "RECONFPV freestyle OSD",
       "firmware_version": [
         "2026.12"
       ],
@@ -211,15 +209,17 @@
         "osd",
         "freestyle",
         "analog",
-        "16x9"
+        "hdzero",
+        "dji",
+        "whoop"
       ],
       "author": "RECONFPV",
       "priority": 0
     },
     {
-      "fullPath": "presets/osd/analog-16x9/race.txt",
-      "hash": "d96115eae3d0680b3f998ba7ac7602979f00dd12445c7fef363bff68065e976e",
-      "title": "RECONFPV race OSD - Analog 16:9 (MAX7456, NTSC 30x13)",
+      "fullPath": "presets/osd/race.txt",
+      "hash": "4d0e45344a55d4649b0086ce7bbd96f4e985c7e7d5913989a9d2ecb96ace4a07",
+      "title": "RECONFPV race OSD",
       "firmware_version": [
         "2026.12"
       ],
@@ -230,157 +230,9 @@
         "osd",
         "race",
         "analog",
-        "16x9"
-      ],
-      "author": "RECONFPV",
-      "priority": 0
-    },
-    {
-      "fullPath": "presets/osd/analog-4x3/freestyle.txt",
-      "hash": "cab5b5e15dbcbdd42033ef2cd3d662dfea7162bfcc84462e228cccf2e69975d7",
-      "title": "RECONFPV freestyle OSD - Analog 4:3 (MAX7456, NTSC 30x13)",
-      "firmware_version": [
-        "2026.12"
-      ],
-      "category": "OSD",
-      "status": "COMMUNITY",
-      "keywords": [
-        "reconfpv",
-        "osd",
-        "freestyle",
-        "analog",
-        "4x3"
-      ],
-      "author": "RECONFPV",
-      "priority": 0
-    },
-    {
-      "fullPath": "presets/osd/analog-4x3/race.txt",
-      "hash": "e5a20d8887ebb4e1d04700c461341ff362d2657b90b8b69a9d8315e7e0ff7a6f",
-      "title": "RECONFPV race OSD - Analog 4:3 (MAX7456, NTSC 30x13)",
-      "firmware_version": [
-        "2026.12"
-      ],
-      "category": "OSD",
-      "status": "COMMUNITY",
-      "keywords": [
-        "reconfpv",
-        "osd",
-        "race",
-        "analog",
-        "4x3"
-      ],
-      "author": "RECONFPV",
-      "priority": 0
-    },
-    {
-      "fullPath": "presets/osd/dji/freestyle.txt",
-      "hash": "48b1a32df9c9ba1452d4f3a3c1e5e91c151e385df000d002fd74d74253dc5174",
-      "title": "RECONFPV freestyle OSD - DJI O3 / O4 (MSP DisplayPort, 53x20)",
-      "firmware_version": [
-        "2026.12"
-      ],
-      "category": "OSD",
-      "status": "COMMUNITY",
-      "keywords": [
-        "reconfpv",
-        "osd",
-        "freestyle",
-        "dji"
-      ],
-      "author": "RECONFPV",
-      "priority": 0
-    },
-    {
-      "fullPath": "presets/osd/dji/race.txt",
-      "hash": "228ca292dc78ff513ab96eb63afee835e4928ae7117e9d7af229adf65193d369",
-      "title": "RECONFPV race OSD - DJI O3 / O4 (MSP DisplayPort, 53x20)",
-      "firmware_version": [
-        "2026.12"
-      ],
-      "category": "OSD",
-      "status": "COMMUNITY",
-      "keywords": [
-        "reconfpv",
-        "osd",
-        "race",
-        "dji"
-      ],
-      "author": "RECONFPV",
-      "priority": 0
-    },
-    {
-      "fullPath": "presets/osd/hdzero-16x9/freestyle.txt",
-      "hash": "c4521433aaacf905d14a6566b4685ebba1c936822999bf6b969c5f54fd85de1c",
-      "title": "RECONFPV freestyle OSD - HDZero 16:9 modes (720p60: Eco, Lux, Nano Lite) 50x18",
-      "firmware_version": [
-        "2026.12"
-      ],
-      "category": "OSD",
-      "status": "COMMUNITY",
-      "keywords": [
-        "reconfpv",
-        "osd",
-        "freestyle",
         "hdzero",
-        "16x9"
-      ],
-      "author": "RECONFPV",
-      "priority": 0
-    },
-    {
-      "fullPath": "presets/osd/hdzero-16x9/race.txt",
-      "hash": "9ca188ac4610bc5d0141b39fe21b239d634a5ebf935b42cab3e7eded1ba0aa5e",
-      "title": "RECONFPV race OSD - HDZero 16:9 modes (720p60: Eco, Lux, Nano Lite) 50x18",
-      "firmware_version": [
-        "2026.12"
-      ],
-      "category": "OSD",
-      "status": "COMMUNITY",
-      "keywords": [
-        "reconfpv",
-        "osd",
-        "race",
-        "hdzero",
-        "16x9"
-      ],
-      "author": "RECONFPV",
-      "priority": 0
-    },
-    {
-      "fullPath": "presets/osd/hdzero-4x3/freestyle.txt",
-      "hash": "c9db98d0deb3d8646390062308cb2d3c3c20b9bf3ef9b6304a185b23da21aba5",
-      "title": "RECONFPV freestyle OSD - HDZero 4:3 modes (540p90 Nano 90, 960x720) 50x18",
-      "firmware_version": [
-        "2026.12"
-      ],
-      "category": "OSD",
-      "status": "COMMUNITY",
-      "keywords": [
-        "reconfpv",
-        "osd",
-        "freestyle",
-        "hdzero",
-        "4x3"
-      ],
-      "author": "RECONFPV",
-      "priority": 0
-    },
-    {
-      "fullPath": "presets/osd/hdzero-4x3/race.txt",
-      "hash": "2914d77d0b824626ca8011b970b68422f873784ca185263cf98747d5bfbc25f0",
-      "title": "RECONFPV race OSD - HDZero 4:3 modes (540p90 Nano 90, 960x720) 50x18",
-      "firmware_version": [
-        "2026.12"
-      ],
-      "category": "OSD",
-      "status": "COMMUNITY",
-      "keywords": [
-        "reconfpv",
-        "osd",
-        "race",
-        "hdzero",
-        "4x3"
+        "dji",
+        "whoop"
       ],
       "author": "RECONFPV",
       "priority": 0

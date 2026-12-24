@@ -10,7 +10,7 @@ workspace; the Betaflight app is only used for flashing.
 |---|---|
 | `presets/rates/freestyle.txt` | Actual 200 / 650 / 0.20 on all axes, written to rateprofile 0 |
 | `presets/rates/race.txt` | Actual 200 / 530 / 0.20 roll and pitch, 170 / 450 / 0.20 yaw, written to rateprofile 0 |
-| `presets/osd/<device>/freestyle.txt`, `race.txt` | OSD layouts per display device, see table below |
+| `presets/osd/freestyle.txt`, `race.txt` | OSD layouts; the display is an exclusive option inside each file, see table below |
 | `presets/defaults/reconfpv-baseline.txt` | Board-agnostic defaults applied after every fresh flash |
 | `presets/tunes/betafpv-air65-ii-race-freestyle.txt` | Air65 II Race freestyle tune (quad FS01), v5 as flown 2026-12-23 |
 | `presets/tunes/betafpv-air65-ii-race-racing.txt` | Air65 II Race indoor racing tune (quad RC01), v4 as flown 2026-12-23 |
@@ -21,19 +21,20 @@ workspace; the Betaflight app is only used for flashing.
 | `tools/build_index.py` | Builds `index.json` + `index_hash.txt` for the Configurator's custom preset source |
 | `docs/osd-previews.md` | ASCII preview of every OSD layout with the element coordinates |
 
-### OSD devices
+### OSD displays (the `Display` option in each OSD preset)
 
-| Folder | Canvas | Use for |
+| Option | Canvas | Use for |
 |---|---|---|
-| `analog-4x3` | 30x13 (MAX7456, NTSC) | Analog 4:3 camera. Row 0 and the outer columns are avoided |
-| `analog-16x9` | 30x13 (MAX7456, NTSC) | Analog 16:9 camera. Identical to 4:3 today (the overlay is in the video frame), kept separate so it can diverge |
-| `hdzero-16x9` | 50x18 | HDZero in 720p60 16:9 modes (Eco, Lux, Nano Lite) |
-| `hdzero-4x3` | 50x18, inset to columns 7..42 | HDZero in 4:3 modes: Nano 90 at 540p90, or 960x720 |
-| `dji` | 53x20 | DJI O3 / O4 air unit via MSP DisplayPort |
+| Analog 4:3 | 30x13 (MAX7456, NTSC) | Analog 4:3 camera. Row 0 and the outer columns are avoided |
+| Analog 16:9 | 30x13 (MAX7456, NTSC) | Analog 16:9 camera. Identical to 4:3 today (the overlay is in the video frame), kept separate so it can diverge |
+| HDZero 16:9 modes | 50x18 | HDZero in 720p60 16:9 modes (Eco, Lux, Nano Lite) |
+| HDZero 4:3 modes | 50x18, inset to columns 7..42 | HDZero in 4:3 modes: Nano 90 at 540p90, or 960x720 |
+| DJI O3 / O4 | 53x20 | DJI O3 / O4 air unit via MSP DisplayPort |
 
-Each OSD preset sets the display device, the canvas, OSD profile 1, the shown elements, and explicitly hides
-every other element Betaflight 2026.12 knows about, so a stale element never carries over. The HD files set
-`osd_canvas_width/height`, which an analog-only firmware build rejects: apply them only to a board built with HD OSD.
+Each OSD preset sets OSD profile 1, explicitly hides every element Betaflight 2026.12 knows about that the layout
+does not use, then the chosen Display option sets the device, the canvas and the positions. Analog 4:3 is the
+default choice. The HD options set `osd_canvas_width/height`, which an analog-only firmware build rejects: pick them
+only on a board built with HD OSD.
 The UART that carries MSP DisplayPort is per board and is not in these files.
 
 Freestyle shows pack voltage over average cell voltage top-left, pilot name top-centre, RSSI dBm over link
@@ -48,11 +49,14 @@ line is rejected, saves, reconnects and verifies:
 
 ```
 python bfcli.py apply ../reconfpv-betaflight/presets/rates/freestyle.txt -t air65
-python bfcli.py apply ../reconfpv-betaflight/presets/osd/analog-4x3/freestyle.txt -t air65
+python bfcli.py apply ../reconfpv-betaflight/presets/osd/freestyle.txt -t air65                       # default display: analog 4:3
+python bfcli.py apply ../reconfpv-betaflight/presets/osd/freestyle.txt -t air65 --option "HDZero 16:9"
+python bfcli.py apply ../reconfpv-betaflight/presets/osd/freestyle.txt --list-options
 python bfcli.py apply ../reconfpv-betaflight/presets/defaults/reconfpv-baseline.txt -t air65
 ```
 
-Lines starting with `#` are comments and are skipped. A fresh board gets: flash, `defaults/reconfpv-baseline.txt`,
+Lines starting with `#` are comments and are skipped. `#$ OPTION` blocks are sent when checked in the file or
+picked with `--option`; in an exclusive group picking one turns the others off. A fresh board gets: flash, `defaults/reconfpv-baseline.txt`,
 its file from `quads/`, the tune, a rates file, an OSD file, then an accelerometer calibration.
 
 ## Using it in the Betaflight Configurator

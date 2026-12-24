@@ -46,7 +46,9 @@ def check(path: pathlib.Path) -> list[str]:
         m = re.match(r"set\s+(\w+)\s*=\s*(\S+)", s)
         if m:
             name, val = m.group(1), m.group(2)
-            if name == "osd_canvas_width":
+            if name == "osd_displayport_device" and val == "MAX7456":
+                cols, rows = 30, 16
+            elif name == "osd_canvas_width":
                 cols = int(val)
             elif name == "osd_canvas_height":
                 rows = int(val)
