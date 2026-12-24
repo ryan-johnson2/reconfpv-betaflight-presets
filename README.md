@@ -1,4 +1,4 @@
-# reconfpv-betaflight
+# reconfpv-betaflight-presets
 
 RECONFPV's Betaflight presets: rates, OSD layouts, baseline defaults and (soon) per-quad tunes, as plain
 Betaflight CLI files. Everything is applied from the terminal with the `bfcli.py` tool in the tuning
