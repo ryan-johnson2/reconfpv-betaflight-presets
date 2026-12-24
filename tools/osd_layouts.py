@@ -141,17 +141,16 @@ LAYOUTS = {
     "freestyle": dict(
         title="RECONFPV freestyle OSD",
         description=(
-            "Freestyle layout: battery voltage and RSSI dBm top-left, pilot name top-centre, link quality "
-            "top-right, armed timer bottom-left, warnings bottom-centre, mAh used bottom-right. Everything else hidden."
+            "Freestyle layout: pack voltage over average cell voltage top-left, pilot name top-centre, RSSI dBm over "
+            "link quality top-right, warnings bottom-centre. Everything else hidden."
         ),
         items=[
             ("vbat", "TL", 0, 0),
-            ("rssi_dbm", "TL", 0, 1),
+            ("avg_cell_voltage", "TL", 0, 1),
             ("pilot_name", "TC", 0, 0),
-            ("link_quality", "TR", 0, 0),
-            ("tim_2", "BL", 0, 0),
+            ("rssi_dbm", "TR", 0, 0),
+            ("link_quality", "TR", 0, 1),
             ("warnings", "BC", 0, 0),
-            ("mah_drawn", "BR", 0, 0),
         ],
     ),
     "race": dict(

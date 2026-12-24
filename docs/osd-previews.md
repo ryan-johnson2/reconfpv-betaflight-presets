@@ -15,8 +15,8 @@ analog-16x9 are identical today and are kept separate so they can diverge.
 ```
     012345678901234567890123456789
  0 |                              |
- 1 | VBAT##....PILOT###....LQ#### |
- 2 | DBM##....................... |
+ 1 | VBAT##....PILOT###.....DBM## |
+ 2 | CELL##................LQ#### |
  3 | ............................ |
  4 | ............................ |
  5 | ............................ |
@@ -26,18 +26,17 @@ analog-16x9 are identical today and are kept separate so they can diverge.
  9 | ............................ |
 10 | ............................ |
 11 | ............................ |
-12 | TIME##..WARNINGS####...MAH## |
+12 | ........WARNINGS####........ |
 ```
 
 | element | x | y | value |
 |---|---|---|---|
 | osd_vbat_pos | 1 | 1 | 2081 |
-| osd_rssi_dbm_pos | 1 | 2 | 2113 |
+| osd_avg_cell_voltage_pos | 1 | 2 | 2113 |
 | osd_pilot_name_pos | 11 | 1 | 2091 |
-| osd_link_quality_pos | 23 | 1 | 2103 |
-| osd_tim_2_pos | 1 | 12 | 2433 |
+| osd_rssi_dbm_pos | 24 | 1 | 2104 |
+| osd_link_quality_pos | 23 | 2 | 2135 |
 | osd_warnings_pos | 9 | 12 | 2441 |
-| osd_mah_drawn_pos | 24 | 12 | 2456 |
 
 ### race  (`presets/osd/analog-4x3/race.txt`)
 
@@ -76,8 +75,8 @@ Same grid as analog-4x3 (the overlay is burned into the video frame). Kept as it
 ```
     012345678901234567890123456789
  0 |                              |
- 1 | VBAT##....PILOT###....LQ#### |
- 2 | DBM##....................... |
+ 1 | VBAT##....PILOT###.....DBM## |
+ 2 | CELL##................LQ#### |
  3 | ............................ |
  4 | ............................ |
  5 | ............................ |
@@ -87,18 +86,17 @@ Same grid as analog-4x3 (the overlay is burned into the video frame). Kept as it
  9 | ............................ |
 10 | ............................ |
 11 | ............................ |
-12 | TIME##..WARNINGS####...MAH## |
+12 | ........WARNINGS####........ |
 ```
 
 | element | x | y | value |
 |---|---|---|---|
 | osd_vbat_pos | 1 | 1 | 2081 |
-| osd_rssi_dbm_pos | 1 | 2 | 2113 |
+| osd_avg_cell_voltage_pos | 1 | 2 | 2113 |
 | osd_pilot_name_pos | 11 | 1 | 2091 |
-| osd_link_quality_pos | 23 | 1 | 2103 |
-| osd_tim_2_pos | 1 | 12 | 2433 |
+| osd_rssi_dbm_pos | 24 | 1 | 2104 |
+| osd_link_quality_pos | 23 | 2 | 2135 |
 | osd_warnings_pos | 9 | 12 | 2441 |
-| osd_mah_drawn_pos | 24 | 12 | 2456 |
 
 ### race  (`presets/osd/analog-16x9/race.txt`)
 
@@ -139,8 +137,8 @@ The VTX UART must be set to MSP DisplayPort separately (serial <n> ... with MSP 
 ```
     01234567890123456789012345678901234567890123456789
  0 |                                                  |
- 1 | VBAT##..............PILOT###..............LQ#### |
- 2 | DBM##........................................... |
+ 1 | VBAT##..............PILOT###...............DBM## |
+ 2 | CELL##....................................LQ#### |
  3 | ................................................ |
  4 | ................................................ |
  5 | ................................................ |
@@ -154,19 +152,18 @@ The VTX UART must be set to MSP DisplayPort separately (serial <n> ... with MSP 
 13 | ................................................ |
 14 | ................................................ |
 15 | ................................................ |
-16 | TIME##............WARNINGS####.............MAH## |
+16 | ..................WARNINGS####.................. |
 17 |                                                  |
 ```
 
 | element | x | y | value |
 |---|---|---|---|
 | osd_vbat_pos | 1 | 1 | 2081 |
-| osd_rssi_dbm_pos | 1 | 2 | 2113 |
+| osd_avg_cell_voltage_pos | 1 | 2 | 2113 |
 | osd_pilot_name_pos | 21 | 1 | 2101 |
-| osd_link_quality_pos | 43 | 1 | 3115 |
-| osd_tim_2_pos | 1 | 16 | 2561 |
+| osd_rssi_dbm_pos | 44 | 1 | 3116 |
+| osd_link_quality_pos | 43 | 2 | 3147 |
 | osd_warnings_pos | 19 | 16 | 2579 |
-| osd_mah_drawn_pos | 44 | 16 | 3596 |
 
 ### race  (`presets/osd/hdzero-16x9/race.txt`)
 
@@ -211,8 +208,8 @@ the black bars. If the goggles scale the OSD to the video instead, the layout si
 ```
     01234567890123456789012345678901234567890123456789
  0 |                                                  |
- 1 |       VBAT##........PILOT###........LQ####       |
- 2 |       DBM##...............................       |
+ 1 |       VBAT##........PILOT###.........DBM##       |
+ 2 |       CELL##........................LQ####       |
  3 |       ....................................       |
  4 |       ....................................       |
  5 |       ....................................       |
@@ -226,19 +223,18 @@ the black bars. If the goggles scale the OSD to the video instead, the layout si
 13 |       ....................................       |
 14 |       ....................................       |
 15 |       ....................................       |
-16 |       TIME##......WARNINGS####.......MAH##       |
+16 |       ............WARNINGS####............       |
 17 |                                                  |
 ```
 
 | element | x | y | value |
 |---|---|---|---|
 | osd_vbat_pos | 7 | 1 | 2087 |
-| osd_rssi_dbm_pos | 7 | 2 | 2119 |
+| osd_avg_cell_voltage_pos | 7 | 2 | 2119 |
 | osd_pilot_name_pos | 21 | 1 | 2101 |
-| osd_link_quality_pos | 37 | 1 | 3109 |
-| osd_tim_2_pos | 7 | 16 | 2567 |
+| osd_rssi_dbm_pos | 38 | 1 | 3110 |
+| osd_link_quality_pos | 37 | 2 | 3141 |
 | osd_warnings_pos | 19 | 16 | 2579 |
-| osd_mah_drawn_pos | 38 | 16 | 3590 |
 
 ### race  (`presets/osd/hdzero-4x3/race.txt`)
 
@@ -282,8 +278,8 @@ set to 'custom OSD' with the Betaflight font loaded). Same UART note as HDZero.
 ```
     01234567890123456789012345678901234567890123456789012
  0 |                                                     |
- 1 | VBAT##...............PILOT###................LQ#### |
- 2 | DBM##.............................................. |
+ 1 | VBAT##...............PILOT###.................DBM## |
+ 2 | CELL##.......................................LQ#### |
  3 | ................................................... |
  4 | ................................................... |
  5 | ................................................... |
@@ -299,19 +295,18 @@ set to 'custom OSD' with the Betaflight font loaded). Same UART note as HDZero.
 15 | ................................................... |
 16 | ................................................... |
 17 | ................................................... |
-18 | TIME##.............WARNINGS####...............MAH## |
+18 | ...................WARNINGS####.................... |
 19 |                                                     |
 ```
 
 | element | x | y | value |
 |---|---|---|---|
 | osd_vbat_pos | 1 | 1 | 2081 |
-| osd_rssi_dbm_pos | 1 | 2 | 2113 |
+| osd_avg_cell_voltage_pos | 1 | 2 | 2113 |
 | osd_pilot_name_pos | 22 | 1 | 2102 |
-| osd_link_quality_pos | 46 | 1 | 3118 |
-| osd_tim_2_pos | 1 | 18 | 2625 |
+| osd_rssi_dbm_pos | 47 | 1 | 3119 |
+| osd_link_quality_pos | 46 | 2 | 3150 |
 | osd_warnings_pos | 20 | 18 | 2644 |
-| osd_mah_drawn_pos | 47 | 18 | 3663 |
 
 ### race  (`presets/osd/dji/race.txt`)
 
