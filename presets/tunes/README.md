@@ -3,7 +3,8 @@
 Per-quad PID/filter tunes, promoted from the tuning workspace (`../../tuning/`) once a version is called done.
 Each keeps the `#$` header plus the measured result in `#$ DISCUSSION`, so the reasoning travels with the numbers.
 A tune sets filters, PIDs and the motor/RPM-filter prerequisites only. Rates come from `presets/rates`,
-board-specific lines from `presets/quads`, everything else from `presets/defaults` and `presets/osd`.
+everything else from `presets/defaults` and `presets/osd`. Board-specific lines (craft name, board yaw,
+props-out, VTX table, meter scales) are not presets; they live in each quad's snapshot in the tuning workspace.
 
 | File | Quad | Flown | Source |
 |---|---|---|---|
@@ -17,5 +18,5 @@ D-term notch at 212 Hz and yaw lowpass 500.
 Every line of each file was checked against its as-flown `diff all`; values the diff omits were confirmed as
 2026.12.1 defaults against the fresh-flash `dump all` in `tuning/snapshots/air65race/`.
 
-Apply order on a fresh board: `defaults/reconfpv-baseline.txt`, the quad's file from `quads/`, the tune, a rates
-file, an OSD file, then calibrate the accelerometer.
+Apply order on a fresh board: `defaults/reconfpv-baseline.txt`, the board's own lines, the tune, a rates file, an
+OSD file, then calibrate the accelerometer.

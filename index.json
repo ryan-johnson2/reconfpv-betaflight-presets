@@ -156,20 +156,16 @@
       "analog",
       "baseline",
       "betafpv",
-      "betafpvg473_v2",
       "bmi270",
-      "board",
       "defaults",
       "dji",
       "elrs",
       "freestyle",
-      "fs01",
       "hdzero",
       "osd",
       "race",
       "racing",
       "rates",
-      "rc01",
       "reconfpv",
       "tiny whoop",
       "whoop"
@@ -233,44 +229,6 @@
         "hdzero",
         "dji",
         "whoop"
-      ],
-      "author": "RECONFPV",
-      "priority": 0
-    },
-    {
-      "fullPath": "presets/quads/fs01-air65-freestyle.txt",
-      "hash": "0f870423472cda16900c6050bc39261cc9108ff269e221356c4f9e51013c0ea6",
-      "title": "RECONFPV quad FS01: BetaFPV Air65 II Race board settings (freestyle quad)",
-      "firmware_version": [
-        "2026.12"
-      ],
-      "category": "OTHER",
-      "status": "COMMUNITY",
-      "keywords": [
-        "reconfpv",
-        "fs01",
-        "air65",
-        "betafpvg473_v2",
-        "board"
-      ],
-      "author": "RECONFPV",
-      "priority": 0
-    },
-    {
-      "fullPath": "presets/quads/rc01-air65-race.txt",
-      "hash": "c7d37a31f2242f774f56598a1dcf54cbc18774ca0258fd3125895b996f033eed",
-      "title": "RECONFPV quad RC01: BetaFPV Air65 II Race board settings (race quad)",
-      "firmware_version": [
-        "2026.12"
-      ],
-      "category": "OTHER",
-      "status": "COMMUNITY",
-      "keywords": [
-        "reconfpv",
-        "rc01",
-        "air65",
-        "betafpvg473_v2",
-        "board"
       ],
       "author": "RECONFPV",
       "priority": 0
