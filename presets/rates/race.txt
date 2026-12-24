@@ -6,9 +6,7 @@
 #$ AUTHOR: RECONFPV
 #$ DESCRIPTION: Actual rates for racing: roll and pitch 200 deg/s centre sensitivity, 530 deg/s max, 0.20 expo;
 #$ DESCRIPTION: yaw 170 deg/s centre, 450 deg/s max, 0.20 expo. Written into rateprofile 0 and leaves it selected.
-#$ DISCUSSION: RC01 flew its first race session (2026-12-23, tune v4) on 200/550/0.20 roll+pitch and 200/470/0.20 yaw; the pilot then settled on these values and RC01 was updated to them.
-#$ DISCUSSION: Same centre feel as the freestyle set with a lower max on every axis, slowest on yaw. Freestyle and race
-#$ DISCUSSION: both target rateprofile 0: a quad carries one or the other.
+#$ DISCUSSION: RC01 flew its first race session (2026-12-23, tune v4) on 200/550/0.20 roll+pitch and 200/470/0.20 yaw; the pilot then settled on these values and RC01 was updated to them. Same centre feel as the freestyle set with a lower max on every axis, slowest on yaw. Freestyle and race both target rateprofile 0: a quad carries one or the other.
 
 rateprofile 0
 set rateprofile_name = RACE

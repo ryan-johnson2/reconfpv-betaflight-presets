@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sanity-check every preset under presets/.
 
-- #$ header has TITLE, FIRMWARE_VERSION, CATEGORY, STATUS, AUTHOR, DESCRIPTION
+- #$ header passes the official indexer's rules (tools/build_index.py): required fields, known keys, no duplicated single-value keys
 - every non-comment line is a Betaflight CLI command we expect in a preset (set, feature, aux, beacon, beeper,
   profile, rateprofile, battery_profile, osd_profile, serial, vtxtable, map, rxrange, led, mode_color, color)
 - no `save`, `defaults`, `exit`, `dump`, `diff` (bfcli handles save/exit itself and refuses the rest)
@@ -14,11 +14,9 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from osd_layouts import decode  # noqa: E402
+from build_index import PresetError, parse_header  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REQUIRED = ["TITLE", "FIRMWARE_VERSION", "CATEGORY", "STATUS", "AUTHOR", "DESCRIPTION"]
-CATEGORIES = {"TUNE", "RATES", "OSD", "VTX", "LEDS", "MODES", "BNF", "FILTERS", "RC_LINK", "RC_SMOOTHING", "OTHER"}
-STATUSES = {"OFFICIAL", "COMMUNITY", "EXPERIMENTAL"}
 ALLOWED = {"set", "feature", "aux", "beacon", "beeper", "profile", "rateprofile", "battery_profile", "osd_profile",
            "serial", "vtxtable", "map", "rxrange", "led", "mode_color", "color", "adjrange", "rxfail", "resource",
            "timer", "dma", "mixer", "smix", "servo", "vtx"}
@@ -27,14 +25,14 @@ FORBIDDEN = {"save", "defaults", "exit", "dump", "diff", "bl", "dfu", "reboot"}
 
 def check(path: pathlib.Path) -> list[str]:
     problems = []
-    header = {}
+    try:
+        parse_header(path)   # same rules as the official indexer
+    except PresetError as e:
+        problems.append(f"header: {e}")
     cols, rows = 30, 16
     for ln, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         s = raw.strip()
         if s.startswith("#$"):
-            m = re.match(r"#\$\s*([A-Z_]+)\s*:\s*(.*)", s)
-            if m:
-                header.setdefault(m.group(1), m.group(2))
             continue
         if not s or s.startswith("#") or s.startswith("//"):
             continue
@@ -56,13 +54,6 @@ def check(path: pathlib.Path) -> list[str]:
                 x, y, vis = decode(int(val))
                 if vis and not (x < cols and y < rows):
                     problems.append(f"{ln}: {name} at x={x} y={y} is outside the {cols}x{rows} canvas")
-    for k in REQUIRED:
-        if k not in header:
-            problems.append(f"header: missing #$ {k}")
-    if header.get("CATEGORY") not in CATEGORIES:
-        problems.append(f"header: CATEGORY {header.get('CATEGORY')!r} not in {sorted(CATEGORIES)}")
-    if header.get("STATUS") not in STATUSES:
-        problems.append(f"header: STATUS {header.get('STATUS')!r} not in {sorted(STATUSES)}")
     return problems
 
 

@@ -8,8 +8,7 @@
 #$ DESCRIPTION: Filtering takes low-frequency lag out of the loop (gyro lowpass 600 Hz, two narrow dynamic notches never below 150 Hz, D-term lowpass 150-300 dynamic plus 300 static) and adds a static D-term notch at 212 Hz for the 200-230 Hz frame mode this airframe shows. Motors stay cool.
 #$ DESCRIPTION: Requires bidirectional DShot and RPM filtering (set by this preset, 12 motor poles). Simplified tuning sliders are switched OFF. Flown with ELRS 500 Hz, telemetry ratio Race.
 #$ DESCRIPTION: Does not change receiver, OSD, VTX, modes, battery, blackbox, rates or RC smoothing. Rates are in presets/rates, RC smoothing in presets/defaults.
-#$ DISCUSSION: Source of truth: tuning/snapshots/air65race/2026-12-23_1814_final-v4_diff-all.txt (v4, quad RC01). Every line was checked against it and against the 2026.12.1 fresh-flash dump of the same board; values absent from the diff are firmware defaults written out explicitly.
-#$ DISCUSSION: Versus the freestyle tune: roll P 30 -> 34, pitch P 39 -> 43, FF 71/74/72 -> 105/110/95, static D-term notch 212 Hz (cutoff 170) added, yaw lowpass 100 -> 500 Hz.
+#$ DISCUSSION: Source of truth: tuning/snapshots/air65race/2026-12-23_1814_final-v4_diff-all.txt (v4, quad RC01). Every line was checked against it and against the 2026.12.1 fresh-flash dump of the same board; values absent from the diff are firmware defaults written out explicitly. Versus the freestyle tune: roll P 30 -> 34, pitch P 39 -> 43, FF 71/74/72 -> 105/110/95, static D-term notch 212 Hz (cutoff 170) added, yaw lowpass 100 -> 500 Hz.
 #$ WARNING: This preset enables DSHOT300 with bidirectional DShot and 12 motor poles. Only apply to the Air65 II Race or an equivalent 1S whoop with the same motors and ESC firmware supporting bidirectional DShot. Back up your diff first.
 
 # --- motor / RPM filter prerequisites

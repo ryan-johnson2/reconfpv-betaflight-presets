@@ -18,6 +18,7 @@ workspace; the Betaflight app is only used for flashing.
 | `tools/osd_layouts.py` | The OSD layouts as data; regenerates every `presets/osd/**` file and `docs/osd-previews.md` |
 | `tools/osdpos.py` | Encode/decode `osd_*_pos` integers (`osdpos.py 2081` -> x=1 y=1) |
 | `tools/check_presets.py` | Header, command and canvas sanity check for all presets |
+| `tools/build_index.py` | Builds `index.json` + `index_hash.txt` for the Configurator's custom preset source |
 | `docs/osd-previews.md` | ASCII preview of every OSD layout with the element coordinates |
 
 ### OSD devices
@@ -54,13 +55,28 @@ python bfcli.py apply ../reconfpv-betaflight/presets/defaults/reconfpv-baseline.
 Lines starting with `#` are comments and are skipped. A fresh board gets: flash, `defaults/reconfpv-baseline.txt`,
 its file from `quads/`, the tune, a rates file, an OSD file, then an accelerometer calibration.
 
+## Using it in the Betaflight Configurator
+
+Presets tab, Preset Sources, Add New Source:
+
+| Field | Value |
+|---|---|
+| Name | anything, e.g. `RECONFPV` |
+| URL | `https://github.com/ryan-johnson2/reconfpv-betaflight-presets` |
+| Branch | `main` |
+
+The Configurator reads `index.json` from the repo root, so the repo has to be public and the index has to be
+current. `tools/build_index.py` rebuilds `index.json` and `index_hash.txt` with the same rules as the official
+firmware-presets indexer (header validation, sha256 per file, priorities). Run it after any preset change; the
+GitHub Action fails a push whose index is stale.
+
 ## File format
 
 Every preset starts with a `#$` header in the format of the official
-[betaflight/firmware-presets](https://github.com/betaflight/firmware-presets) repo (TITLE, FIRMWARE_VERSION,
-CATEGORY, STATUS, KEYWORDS, AUTHOR, DESCRIPTION, DISCUSSION). That keeps the door open to adding this repo as a
-custom preset source in the Betaflight Configurator later; that needs an `index.json` built by the firmware-presets
-indexer, which is not in this repo yet.
+[betaflight/firmware-presets](https://github.com/betaflight/firmware-presets) repo: TITLE, FIRMWARE_VERSION,
+CATEGORY and STATUS are required; KEYWORDS, AUTHOR, DESCRIPTION (repeatable), DISCUSSION and WARNING (one line
+each) are used here. The indexer rejects an unknown key, a duplicated single-line key, or a category outside
+TUNE, RATES, OSD, VTX, LEDS, MODES, FILTERS, RC_LINK, BNF, OTHER.
 
 ## OSD position encoding
 
@@ -77,6 +93,7 @@ Change `LAYOUTS` (which elements, which corner) or `CANVASES` (grid size and saf
 ```
 python tools/osd_layouts.py
 python tools/check_presets.py
+python tools/build_index.py
 ```
 
 ## Status

@@ -10,8 +10,7 @@
 #$ DESCRIPTION: Deliberately NOT here because they differ per board or per quad: motor protocol and pole count,
 #$ DESCRIPTION: board alignment, accelerometer calibration, vbat/current meter scale, VTX table, serial ports,
 #$ DESCRIPTION: craft name, motor direction, dynamic idle, and everything under a PID profile (that is a tune).
-#$ DISCUSSION: Switch layout: AUX1 high = ARM, AUX3 high = AIRMODE, AUX4 high = BEEPER. Chirp or other test modes
-#$ DISCUSSION: are added by the tune file that needs them, not here.
+#$ DISCUSSION: Switch layout: AUX1 high = ARM, AUX3 high = AIRMODE, AUX4 high = BEEPER. Chirp or other test modes are added by the tune file that needs them, not here.
 
 # Features (OSD is on by default on most targets; TELEMETRY is the one usually missing)
 feature TELEMETRY
