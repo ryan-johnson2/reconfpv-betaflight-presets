@@ -12,7 +12,9 @@ workspace; the Betaflight app is only used for flashing.
 | `presets/rates/race.txt` | Actual 200 / 530 / 0.20 roll and pitch, 170 / 450 / 0.20 yaw, written to rateprofile 0 |
 | `presets/osd/<device>/freestyle.txt`, `race.txt` | OSD layouts per display device, see table below |
 | `presets/defaults/reconfpv-baseline.txt` | Board-agnostic defaults applied after every fresh flash |
-| `presets/tunes/betafpv-air65-ii-race-freestyle.txt` | Air65 II Race freestyle tune, v5 as flown 2026-12-23 (filters, PIDs, RPM-filter prerequisites) |
+| `presets/tunes/betafpv-air65-ii-race-freestyle.txt` | Air65 II Race freestyle tune (quad FS01), v5 as flown 2026-12-23 |
+| `presets/tunes/betafpv-air65-ii-race-racing.txt` | Air65 II Race indoor racing tune (quad RC01), v4 as flown 2026-12-23 |
+| `presets/quads/fs01-air65-freestyle.txt`, `rc01-air65-race.txt` | Per-airframe lines: craft name, switches, VTX table, board yaw, props-out, meter scales |
 | `tools/osd_layouts.py` | The OSD layouts as data; regenerates every `presets/osd/**` file and `docs/osd-previews.md` |
 | `tools/osdpos.py` | Encode/decode `osd_*_pos` integers (`osdpos.py 2081` -> x=1 y=1) |
 | `tools/check_presets.py` | Header, command and canvas sanity check for all presets |
@@ -47,8 +49,8 @@ python bfcli.py apply ../reconfpv-betaflight/presets/osd/analog-4x3/freestyle.tx
 python bfcli.py apply ../reconfpv-betaflight/presets/defaults/reconfpv-baseline.txt -t air65
 ```
 
-Lines starting with `#` are comments and are skipped. A fresh board gets: flash, `reconfpv-baseline.txt`,
-the board's own per-quad settings, a rates file, an OSD file, then the tune.
+Lines starting with `#` are comments and are skipped. A fresh board gets: flash, `defaults/reconfpv-baseline.txt`,
+its file from `quads/`, the tune, a rates file, an OSD file, then an accelerometer calibration.
 
 ## File format
 
@@ -80,4 +82,6 @@ python tools/check_presets.py
 - Rates: both sets are the ones flown. Each writes rateprofile 0, so a quad carries one or the other.
 - OSD: first baseline, not yet flown; the analog layout matches the positions that are on the Air65 II now.
 - Defaults: taken from the Air65 II Race on Betaflight 2026.12.1.
-- Tunes: Air65 II Race freestyle v5 imported from the tuning workspace, verified line by line against its final snapshot.
+- Tunes: Air65 II Race freestyle (FS01, v5) and racing (RC01, v4), each verified line by line against its final snapshot and the 2026.12.1 fresh-flash dump.
+- Quads: FS01 and RC01 board files extracted from the same snapshots. The baseline's switch layout is FS01's; RC01's own layout is in its quad file.
+- Open: the race quad flew Actual 200/550/0.20 and yaw 200/470/0.20, while `presets/rates/race.txt` holds the stated 200/530 and 170/450. One of them needs confirming.

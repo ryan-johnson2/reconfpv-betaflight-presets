@@ -8,7 +8,7 @@
 #$ DESCRIPTION: Flown and measured with blackbox and closed-loop chirp sweeps. Removes the 40-45 Hz roll oscillation the stock tune has on this frame by taking low-frequency filter lag out of the loop instead of cutting gains, keeps feedforward high for snappy roll and yaw starts, and holds D for stable punch-out descents. Motors stay cool.
 #$ DESCRIPTION: Requires bidirectional DShot and RPM filtering (set by this preset, 12 motor poles). Two dynamic notches cover the 250-330 Hz frame resonances. Simplified tuning sliders are switched OFF because roll and pitch are tuned separately.
 #$ DESCRIPTION: Does not change receiver, OSD, VTX, modes, battery, blackbox, rates or RC smoothing. Rates are in presets/rates, RC smoothing in presets/defaults.
-#$ DISCUSSION: Source of truth: tuning/snapshots/air65/2026-12-23_1549_final-v5_diff-all.txt (v5, flight 7). Every line was checked against it; values absent from the diff are 2026.12 firmware defaults written out explicitly.
+#$ DISCUSSION: Source of truth: tuning/snapshots/air65/2026-12-23_1549_final-v5_diff-all.txt (v5, flight 7). Every line was checked against it; values absent from the diff are 2026.12 firmware defaults written out explicitly, confirmed against the 2026.12.1 fresh-flash dump in tuning/snapshots/air65race/.
 #$ DISCUSSION: Measured: roll sensitivity peak Ms 1.99 -> 1.62 at 41 Hz by closed-loop chirp; calm-flight roll 20-60 Hz oscillation 7.3 (stock) -> under 3 deg/s rms; motors cool. Mechanism: filter phase lag, not gain. Full history in tuning/.claude/skills/whoop-tuning/references/history-air65.md.
 #$ WARNING: This preset enables DSHOT300 with bidirectional DShot and 12 motor poles. Only apply to the Air65 II Race or an equivalent 1S whoop with the same motors and ESC firmware supporting bidirectional DShot. Back up your diff first.
 
@@ -64,7 +64,7 @@ set d_yaw = 0
 set f_yaw = 72
 set d_max_yaw = 0
 set d_max_gain = 20
-set d_max_advance = 20
+set d_max_advance = 35
 set iterm_relax = RPY
 set iterm_relax_type = SETPOINT
 set iterm_relax_cutoff = 15
