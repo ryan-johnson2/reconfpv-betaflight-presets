@@ -5,7 +5,7 @@
 - every non-comment line is a Betaflight CLI command we expect in a preset (set, feature, aux, beacon, beeper,
   profile, rateprofile, battery_profile, osd_profile, serial, vtxtable, map, rxrange, led, mode_color, color)
 - no `save`, `defaults`, `exit`, `dump`, `diff` (bfcli handles save/exit itself and refuses the rest)
-- osd_*_pos values decode to a position inside the canvas named by osd_canvas_width/height (or 30x16 for MAX7456)
+- osd_*_pos values decode to a position inside the canvas declared by a "# canvas WxH" comment (30x16 for MAX7456; osd_canvas_* settings no longer exist in 2026.12)
 Exit code 1 on any problem.
 """
 import pathlib
@@ -34,6 +34,10 @@ def check(path: pathlib.Path) -> list[str]:
         s = raw.strip()
         if s.startswith("#$"):
             continue
+        cm = re.match(r"#\s*canvas\s+(\d+)x(\d+)\s*$", s)
+        if cm:
+            cols, rows = int(cm.group(1)), int(cm.group(2))
+            continue
         if not s or s.startswith("#") or s.startswith("//"):
             continue
         if "#" in s:
@@ -48,10 +52,9 @@ def check(path: pathlib.Path) -> list[str]:
             name, val = m.group(1), m.group(2)
             if name == "osd_displayport_device" and val == "MAX7456":
                 cols, rows = 30, 16
-            elif name == "osd_canvas_width":
-                cols = int(val)
-            elif name == "osd_canvas_height":
-                rows = int(val)
+            elif name in ("osd_canvas_width", "osd_canvas_height"):
+                problems.append(f"{ln}: {name} no longer exists in Betaflight 2026.12 (the goggles announce the canvas); "
+                                "declare it with a '# canvas WxH' comment instead")
             elif name.startswith("osd_") and name.endswith("_pos"):
                 x, y, vis = decode(int(val))
                 if vis and not (x < cols and y < rows):

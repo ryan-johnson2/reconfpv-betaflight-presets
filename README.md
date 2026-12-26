@@ -33,8 +33,10 @@ workspace; the Betaflight app is only used for flashing.
 
 Each OSD preset sets OSD profile 1, explicitly hides every element Betaflight 2026.12 knows about that the layout
 does not use, then the chosen Display option sets the device, the canvas and the positions. Analog 4:3 is the
-default choice. The HD options set `osd_canvas_width/height`, which an analog-only firmware build rejects: pick them
-only on a board built with HD OSD.
+default choice. The HD options set the MSP DisplayPort device and HD positions only: Betaflight 2026.12 has no
+`osd_canvas_width/height` settings (the goggles announce the canvas, 50x18 for HDZero, 53x20 default), so each option
+declares its canvas in a `# canvas WxH` comment that `tools/check_presets.py` reads. Pick an HD option only on a board
+built with HD OSD.
 The UART that carries MSP DisplayPort is per board and is not in these files.
 
 Freestyle shows pack voltage over average cell voltage top-left, pilot name top-centre, RSSI dBm over link

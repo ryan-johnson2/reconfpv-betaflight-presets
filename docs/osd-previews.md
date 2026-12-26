@@ -128,10 +128,11 @@ Same grid as analog-4x3 (the overlay is burned into the video frame). Kept as it
 
 ## HDZero 16:9 modes (720p60: Eco, Lux, Nano Lite) 50x18
 
-HDZero goggles announce a 50x18 canvas. These lines are rejected on an analog-only firmware build
-(no osd_canvas_* settings there); apply this file only to a board built with HD OSD.
-The VTX UART must be set to MSP DisplayPort separately (serial <n> ... with MSP enabled, or
-`set displayport_msp_serial = <n>` on older firmware); that is per board and not in this preset.
+HDZero goggles announce a 50x18 canvas to the FC; Betaflight 2026.12 has no osd_canvas_* settings any
+more (the firmware assumes 53x20 until the goggles say otherwise), so this option only sets the device
+and the positions. Apply to a board built with HD OSD (MSP DisplayPort).
+The HD link UART is per board and not in this preset: on 2026.12 `set osd_uart = UARTn`,
+`set vtx_uart = UARTn`, `set vtx_type = MSP` (older firmware: the serial line with MSP + VTX MSP).
 
 ### freestyle  (`presets/osd/freestyle.txt`, Display = HDZero 16:9 modes (720p60: Eco, Lux, Nano Lite) 50x18)
 
@@ -271,8 +272,8 @@ the black bars. If the goggles scale the OSD to the video instead, the layout si
 
 ## DJI O3 / O4 (MSP DisplayPort, 53x20)
 
-DJI goggles with an O3/O4 air unit render the Betaflight 53x20 HD canvas (the goggles must be
-set to 'custom OSD' with the Betaflight font loaded). Same UART note as HDZero.
+DJI goggles with an O3/O4 air unit render the Betaflight 53x20 HD canvas, the 2026.12 default (the
+goggles must be set to 'custom OSD' with the Betaflight font loaded). Same UART note as HDZero.
 
 ### freestyle  (`presets/osd/freestyle.txt`, Display = DJI O3 / O4 (MSP DisplayPort, 53x20))
 

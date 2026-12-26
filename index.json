@@ -196,7 +196,7 @@
     },
     {
       "fullPath": "presets/osd/freestyle.txt",
-      "hash": "7385c9210a0eb810f0ea4a6d80a610ca64c866c0aac65c68a47f4863a873234e",
+      "hash": "fdce808e0059dd31eebf836a8e6702d637b5b84318c90462072349c54ddd8cff",
       "title": "RECONFPV freestyle OSD",
       "firmware_version": [
         "2026.12"
@@ -217,7 +217,7 @@
     },
     {
       "fullPath": "presets/osd/race.txt",
-      "hash": "4d0e45344a55d4649b0086ce7bbd96f4e985c7e7d5913989a9d2ecb96ace4a07",
+      "hash": "590d7c7b8445b294ac9fa3fd2c67d733618f44da5929c719b7765fe9f2ab801e",
       "title": "RECONFPV race OSD",
       "firmware_version": [
         "2026.12"
