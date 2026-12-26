@@ -150,6 +150,7 @@
       "1s",
       "65mm",
       "actual",
+      "aio5",
       "air65",
       "air65 ii",
       "air65 ii race",
@@ -157,10 +158,12 @@
       "baseline",
       "betafpv",
       "bmi270",
+      "crazybeef4sx1280",
       "defaults",
       "dji",
       "elrs",
       "freestyle",
+      "hdz wr",
       "hdzero",
       "osd",
       "race",
@@ -318,6 +321,34 @@
         "race",
         "0702",
         "bmi270"
+      ],
+      "author": "RECONFPV",
+      "priority": 1000000000000
+    },
+    {
+      "fullPath": "presets/tunes/hdzero-aio5-air65-ii-race.txt",
+      "hash": "f8a2f617634a9e1580fe23ea84e7ed1c97035419a2cbc605b6d482521cea8a48",
+      "title": "HDZero AIO5 / Air65 II whoop indoor racing tune (HDZ WR default)",
+      "firmware_version": [
+        "2026.12"
+      ],
+      "category": "TUNE",
+      "status": "EXPERIMENTAL",
+      "keywords": [
+        "hdzero",
+        "aio5",
+        "crazybeef4sx1280",
+        "air65",
+        "air65 ii",
+        "65mm",
+        "whoop",
+        "tiny whoop",
+        "1s",
+        "racing",
+        "race",
+        "0702",
+        "bmi270",
+        "hdz wr"
       ],
       "author": "RECONFPV",
       "priority": 1000000000000

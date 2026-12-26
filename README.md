@@ -14,6 +14,7 @@ workspace; the Betaflight app is only used for flashing.
 | `presets/defaults/reconfpv-baseline.txt` | Board-agnostic defaults applied after every fresh flash |
 | `presets/tunes/betafpv-air65-ii-race-freestyle.txt` | Air65 II Race freestyle tune (quad FS01), v5 as flown 2026-12-23 |
 | `presets/tunes/betafpv-air65-ii-race-racing.txt` | Air65 II Race indoor racing tune (quad RC01), v4 as flown 2026-12-23 |
+| `presets/tunes/hdzero-aio5-air65-ii-race.txt` | HDZ WR default: HDZero AIO5 / Air65 II / 0702 28000KV indoor racing tune, v2 as flown 2026-12-26 |
 | `tools/osd_layouts.py` | The OSD layouts as data; regenerates every `presets/osd/**` file and `docs/osd-previews.md` |
 | `tools/osdpos.py` | Encode/decode `osd_*_pos` integers (`osdpos.py 2081` -> x=1 y=1) |
 | `tools/check_presets.py` | Header, command and canvas sanity check for all presets |

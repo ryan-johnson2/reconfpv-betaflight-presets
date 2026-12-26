@@ -1,0 +1,87 @@
+#$ TITLE: HDZero AIO5 / Air65 II whoop indoor racing tune (HDZ WR default)
+#$ FIRMWARE_VERSION: 2026.12
+#$ CATEGORY: TUNE
+#$ STATUS: EXPERIMENTAL
+#$ KEYWORDS: hdzero, aio5, crazybeef4sx1280, air65, air65 ii, 65mm, whoop, tiny whoop, 1s, racing, race, 0702, bmi270, hdz wr
+#$ AUTHOR: RECONFPV
+#$ DESCRIPTION: Indoor racing tune for a 65 mm whoop built from the BetaFPV Air65 II frame, the HDZero AIO5 (CRAZYBEEF4SX1280, F411, BMI270, SPI ExpressLRS, no blackbox chip), TinyWhoop 0702 28000KV motors and HQ Ultralight 31 mm props on 1S, Betaflight 2026.12. Same PIDs, feedforward and D-term filtering as the Air65 II Race racing tune, which was validated with blackbox and chirp sweeps on the same frame family and gyro.
+#$ DESCRIPTION: Differences from that tune, because this board cannot log: no static D-term notch (the 212 Hz one was measured on the Matrix board's frame), three dynamic notches of Q 3.5 instead of two of Q 4 for a little more coverage. Confirmed by feel over two packs: locked in, snappy, no overshoot, motors cool.
+#$ DESCRIPTION: Requires bidirectional DShot and RPM filtering (set by this preset, 12 motor poles). Simplified tuning sliders are switched OFF. Flown with SPI ELRS 500 Hz, telemetry ratio Race, PID loop at the gyro rate (pid_process_denom 1 on the AIO5, about 44 percent CPU), and the race rates and RC smoothing 25 from this repository.
+#$ DESCRIPTION: Does not change receiver, OSD, VTX, modes, battery, blackbox, rates, RC smoothing or the PID loop divider. Rates are in presets/rates, RC smoothing in presets/defaults, OSD in presets/osd (HDZero 4:3 option).
+#$ DISCUSSION: Source of truth: tuning/snapshots/hdz_wr1/2026-12-26_1708_FINAL-hdz-wr-default_diff-all.txt (quad hdz_wr1, v2, flown 2026-12-26 indoors). Every line was checked against it and against the 2026.12.2 fresh-flash dump of the same board. No logs exist for this board; the tune is the Air65 II Race racing tune with the two unmeasurable items removed, then flown: v1 with feedforward 90/94/85 ("felt great, no issues, no motor heat"), v2 with 105/110/95 ("definitely more snappy, no overshoot, felt amazing"). Locked as the HDZ WR default on v2.
+#$ WARNING: This preset enables DSHOT300 with bidirectional DShot and 12 motor poles. Only apply to this build or an equivalent 1S whoop whose ESC firmware supports bidirectional DShot. Back up your diff first.
+
+# --- motor / RPM filter prerequisites
+set motor_pwm_protocol = DSHOT300
+set dshot_bidir = ON
+set motor_poles = 12
+set rpm_filter_harmonics = 3
+set rpm_filter_q = 500
+set rpm_filter_min_hz = 100
+set rpm_filter_fade_range_hz = 50
+set rpm_filter_weights = 100,100,100
+set rpm_filter_lpf_hz = 150
+
+# --- gyro filtering (low lag at 30-60 Hz; three notches because this airframe has not been measured by log)
+set simplified_gyro_filter = OFF
+set gyro_hardware_lpf = NORMAL
+set gyro_lpf1_type = PT1
+set gyro_lpf1_static_hz = 0
+set gyro_lpf1_dyn_min_hz = 0
+set gyro_lpf1_dyn_max_hz = 550
+set gyro_lpf2_type = PT1
+set gyro_lpf2_static_hz = 600
+set dyn_notch_count = 3
+set dyn_notch_q = 350
+set dyn_notch_min_hz = 150
+set dyn_notch_max_hz = 600
+
+# --- PID profile 1
+profile 0
+set simplified_pids_mode = OFF
+set simplified_dterm_filter = OFF
+set dyn_idle_min_rpm = 30
+set dterm_lpf1_type = PT1
+set dterm_lpf1_dyn_min_hz = 150
+set dterm_lpf1_dyn_max_hz = 300
+set dterm_lpf2_type = PT1
+set dterm_lpf2_static_hz = 300
+set dterm_notch_hz = 0
+set dterm_notch_cutoff = 0
+set yaw_lowpass_hz = 500
+set p_roll = 34
+set i_roll = 54
+set d_roll = 26
+set f_roll = 105
+set d_max_roll = 32
+set p_pitch = 43
+set i_pitch = 57
+set d_pitch = 28
+set f_pitch = 110
+set d_max_pitch = 34
+set p_yaw = 45
+set i_yaw = 60
+set d_yaw = 0
+set f_yaw = 95
+set d_max_yaw = 0
+set d_max_gain = 20
+set d_max_advance = 35
+set iterm_relax = RPY
+set iterm_relax_type = SETPOINT
+set iterm_relax_cutoff = 15
+set iterm_windup = 80
+set anti_gravity_gain = 60
+set anti_gravity_cutoff_hz = 5
+set anti_gravity_p_gain = 100
+set feedforward_averaging = 2_POINT
+set feedforward_smooth_factor = 65
+set feedforward_jitter_factor = 7
+set feedforward_boost = 15
+set feedforward_max_rate_limit = 90
+set feedforward_transition = 0
+set tpa_mode = D
+set tpa_rate = 50
+set tpa_breakpoint = 1350
+set throttle_boost = 0
+set thrust_linear = 0
+set vbat_sag_compensation = 0
