@@ -8,7 +8,7 @@ workspace; the Betaflight app is only used for flashing.
 
 | Path | What |
 |---|---|
-| `presets/rates/freestyle.txt` | Actual 200 / 650 / 0.20 on all axes, written to rateprofile 0 |
+| `presets/rates/freestyle.txt` | Actual 200 / 800 / 0.45 on all axes, written to rateprofile 0 |
 | `presets/rates/race.txt` | Actual 200 / 530 / 0.20 roll and pitch, 170 / 450 / 0.20 yaw, written to rateprofile 0 |
 | `presets/osd/freestyle.txt`, `race.txt` | OSD layouts; the display is an exclusive option inside each file, see table below |
 | `presets/defaults/reconfpv-baseline.txt` | Board-agnostic defaults applied after every fresh flash |

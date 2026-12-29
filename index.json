@@ -238,8 +238,8 @@
     },
     {
       "fullPath": "presets/rates/freestyle.txt",
-      "hash": "b79405951b5328f0b8a051c31bdd898d901ec3b98b7dbb7359ae256256137dbd",
-      "title": "RECONFPV freestyle rates (Actual 200 / 650 / 0.20)",
+      "hash": "d7b20b89ac313ae6d39dba5d1e64ea1080391ac9fe41e6e0af94e63adcec69f8",
+      "title": "RECONFPV freestyle rates (Actual 200 / 800 / 0.45)",
       "firmware_version": [
         "2026.12"
       ],
